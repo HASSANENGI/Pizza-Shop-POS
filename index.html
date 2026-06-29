@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nauman Live Pizza POS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <script>
+    window.addEventListener('error', function (event) {
+      const errorBox = document.createElement('div');
+      errorBox.style.position = 'fixed';
+      errorBox.style.top = '0';
+      errorBox.style.left = '0';
+      errorBox.style.width = '100%';
+      errorBox.style.backgroundColor = '#f87171';
+      errorBox.style.color = '#fff';
+      errorBox.style.padding = '20px';
+      errorBox.style.zIndex = '9999';
+      errorBox.style.fontFamily = 'monospace';
+      errorBox.style.whiteSpace = 'pre-wrap';
+      errorBox.innerText = 'JS Error: ' + event.message + '\nAt: ' + event.filename + ':' + event.lineno + ':' + event.colno;
+      document.body.appendChild(errorBox);
+    });
+    window.addEventListener('unhandledrejection', function (event) {
+      const errorBox = document.createElement('div');
+      errorBox.style.position = 'fixed';
+      errorBox.style.top = '50px';
+      errorBox.style.left = '0';
+      errorBox.style.width = '100%';
+      errorBox.style.backgroundColor = '#ef4444';
+      errorBox.style.color = '#fff';
+      errorBox.style.padding = '20px';
+      errorBox.style.zIndex = '9999';
+      errorBox.style.fontFamily = 'monospace';
+      errorBox.style.whiteSpace = 'pre-wrap';
+      errorBox.innerText = 'Unhandled Rejection: ' + event.reason;
+      document.body.appendChild(errorBox);
+    });
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      overflow: hidden;
+    }
+
+    .receipt-font {
+      font-family: 'JetBrains+Mono', monospace;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>
